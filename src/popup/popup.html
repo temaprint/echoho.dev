@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Echoho</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font: 13px system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        margin: 0;
+        padding: 12px;
+        width: 400px;
+        max-height: 640px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        color: #e5e7eb;
+        background: #0b1220;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .brand-logo {
+        width: 20px;
+        height: 20px;
+        border-radius: 6px;
+        flex-shrink: 0;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+      }
+      .brand-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .brand-btn {
+        padding: 8px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        line-height: 1;
+        white-space: nowrap;
+        background: rgba(34, 211, 238, 0.14);
+        border: 1px solid rgba(34, 211, 238, 0.28);
+        color: #e0f2fe;
+      }
+      .brand-btn:hover {
+        border-color: rgba(34, 211, 238, 0.5);
+        background: rgba(34, 211, 238, 0.18);
+      }
+      h1 {
+        font-size: 15px;
+        font-weight: 700;
+        margin: 0;
+        color: #f1f5f9;
+      }
+      .ui-lang {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .ui-lang-label {
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(148, 163, 184, 0.85);
+        margin-right: 2px;
+        white-space: nowrap;
+      }
+      .icon-btn {
+        width: 40px;
+        padding: 8px 0;
+        text-align: center;
+        line-height: 1;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+        padding: 10px;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: rgba(148, 163, 184, 0.75);
+      }
+      textarea {
+        resize: vertical;
+        min-height: 64px;
+      }
+      button {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        border-radius: 10px;
+        padding: 10px 12px;
+        cursor: pointer;
+      }
+      button.primary {
+        background: rgba(34, 211, 238, 0.2);
+        border-color: rgba(34, 211, 238, 0.35);
+      }
+      button.active {
+        background: rgba(34, 211, 238, 0.12);
+        border-color: rgba(34, 211, 238, 0.5);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .chip {
+        padding: 8px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        line-height: 1;
+      }
+      .chip.icon {
+        width: 36px;
+        padding: 8px 0;
+        text-align: center;
+      }
+      .muted {
+        color: rgba(226, 232, 240, 0.65);
+        font-size: 12px;
+        line-height: 1.35;
+      }
+      .err,
+      .ok {
+        font-size: 12px;
+        white-space: pre-wrap;
+        margin-top: 8px;
+      }
+      .err {
+        color: #fb7185;
+      }
+      .ok {
+        color: #86efac;
+      }
+      .card {
+        margin-top: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        padding: 10px;
+      }
+      .h {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(148, 163, 184, 0.9);
+        margin: 0 0 6px 0;
+      }
+      pre {
+        margin: 8px 0 0;
+        padding: 10px;
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.35);
+        white-space: pre-wrap;
+        color: #e2e8f0;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      .reply-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .reply-block {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.28);
+        padding: 10px;
+      }
+      .reply-block .reply-head {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(148, 163, 184, 0.95);
+        margin: 0 0 8px 0;
+      }
+      .reply-block .reply-row {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+      }
+      .reply-block .reply-original {
+        flex: 1;
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.45;
+        color: #f1f5f9;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .reply-block .reply-copy {
+        flex-shrink: 0;
+        padding: 8px 10px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .reply-block .reply-translation {
+        margin: 8px 0 0 0;
+        font-size: 11px;
+        line-height: 1.4;
+        color: rgba(148, 163, 184, 0.95);
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .reply-micro {
+        margin: 0 0 4px 0;
+        font-size: 10px;
+        line-height: 1.3;
+        color: rgba(148, 163, 184, 0.85);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .reply-micro.user-hint {
+        margin: 8px 0 2px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="../../assets/icon-32.png" alt="Echoho" />
+        <div class="brand-actions">
+          <button
+            id="btnDashboard"
+            type="button"
+            class="brand-btn"
+            title="Открыть дашборд"
+            aria-label="Открыть дашборд"
+            data-i18n="header.dashboard"
+            data-i18n-title="header.dashboardTitle"
+            data-i18n-aria="header.dashboardAria"
+          >
+            Dashboard
+          </button>
+        </div>
+      </div>
+      <div class="ui-lang" aria-label="Язык интерфейса" data-i18n-aria="uiLang.aria">
+        <span class="ui-lang-label" data-i18n="uiLang.label">Язык</span>
+        <button type="button" class="chip" data-ulang="en" title="English" aria-label="Язык интерфейса: English" data-i18n-aria="uiLang.en">
+          🇬🇧
+        </button>
+        <button type="button" class="chip" data-ulang="es" title="Español" aria-label="Язык интерфейса: Español" data-i18n-aria="uiLang.es">
+          🇪🇸
+        </button>
+        <button type="button" class="active chip" data-ulang="ru" title="Русский" aria-label="Язык интерфейса: Русский" data-i18n-aria="uiLang.ru">
+          🇷🇺
+        </button>
+      </div>
+    </div>
+
+    <div id="status"></div>
+
+    <div class="card">
+      <p class="h" data-i18n="ai.title">Помощник AI</p>
+
+      <p class="muted" style="margin: 0 0 6px 0" data-i18n="ai.peerLang">Язык собеседника</p>
+      <div class="row" style="align-items: center">
+        <button
+          id="btnAutoPeerLang"
+          type="button"
+          class="chip icon"
+          title="Автоопределение языка (EN/ES/RU)"
+          aria-label="Автоопределение языка собеседника"
+          data-i18n-title="ai.peerLangAuto.title"
+          data-i18n-aria="ai.peerLangAuto.aria"
+        >
+          ✨
+        </button>
+        <div style="display: flex; gap: 6px">
+          <button
+            type="button"
+            class="active chip"
+            data-tlang="en"
+            data-flag="en"
+            title="English / английский"
+            aria-label="Язык собеседника: English"
+            data-i18n-title="ai.peerBtn.en.title"
+            data-i18n-aria="ai.peerBtn.en.aria"
+          >
+            🇬🇧
+          </button>
+          <button
+            type="button"
+            class="chip"
+            data-tlang="es"
+            data-flag="es"
+            title="Español / испанский"
+            aria-label="Язык собеседника: Español"
+            data-i18n-title="ai.peerBtn.es.title"
+            data-i18n-aria="ai.peerBtn.es.aria"
+          >
+            🇪🇸
+          </button>
+          <button
+            type="button"
+            class="chip"
+            data-tlang="ru"
+            data-flag="ru"
+            title="Русский"
+            aria-label="Язык собеседника: Русский"
+            data-i18n-title="ai.peerBtn.ru.title"
+            data-i18n-aria="ai.peerBtn.ru.aria"
+          >
+            🇷🇺
+          </button>
+        </div>
+      </div>
+
+      <p class="h" style="margin-top: 10px" data-i18n="ai.selectedMessage">Выделенное сообщение</p>
+      <pre id="assistantSource" style="min-height: 48px; margin: 0; max-height: 120px; overflow: auto">—</pre>
+
+      <div class="row">
+        <button id="btnTranslate" type="button" class="primary" style="flex: 1" data-i18n="ai.translateBtn">Перевести</button>
+      </div>
+      <div id="translationBlock" style="display: none; margin-top: 8px">
+        <p class="muted" style="margin: 0 0 4px 0; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em">
+          <span data-i18n="ai.translationLabel">На мой язык</span>
+        </p>
+        <pre id="assistantTranslation"></pre>
+        <p class="muted" id="assistantNote" style="margin-top: 6px"></p>
+      </div>
+
+      <p class="muted" style="margin: 0 0 4px 0; font-size: 11px" data-i18n="ai.tone">Тон</p>
+      <select id="tone">
+        <option value="natural" data-i18n="tone.natural">Нейтив / естественно</option>
+        <option value="polite" data-i18n="tone.polite">Вежливо / soft</option>
+        <option value="witty" data-i18n="tone.witty">С лёгким юмором</option>
+        <option value="direct" data-i18n="tone.direct">Коротко / по делу</option>
+        <option value="romantic" style="color: #fff" data-i18n="tone.romantic">С мягким романтичным вайбом</option>
+        <option value="business" data-i18n="tone.business">По‑деловому</option>
+      </select>
+
+      <p class="muted" style="margin: 8px 0 4px 0; font-size: 11px" data-i18n="ai.intentLabel">Что хочу ответить (RU, мини‑интент)</p>
+      <textarea
+        id="whatToSay"
+        placeholder="согласиться с шуткой; отказ вежливо; договориться на завтра…"
+        data-i18n-placeholder="ai.intentPlaceholder"
+      ></textarea>
+
+      <div class="row" style="margin-top: 8px">
+        <button id="btnReplies" type="button" class="primary" style="flex: 1" data-i18n="ai.repliesBtn">Сформировать варианты ответа</button>
+      </div>
+
+      <div id="repliesBlock" style="display: none; margin-top: 10px">
+        <p class="h" data-i18n="ai.repliesTitle">Варианты ответа</p>
+        <div id="replyCards" class="reply-cards" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="align-items: center; justify-content: space-between">
+        <p class="h" style="margin: 0" data-i18n="chromePost.title">Post from Chrome</p>
+        <button
+          id="btnSendPost"
+          type="button"
+          class="primary chip icon icon-btn"
+          title="Сохранить в Post from Chrome"
+          aria-label="Сохранить в Post from Chrome"
+          data-i18n-title="chromePost.saveTitle"
+          data-i18n-aria="chromePost.saveAria"
+        >
+          💾
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="h">Extension API key</p>
+      <p class="muted" style="margin: 0 0 6px 0" data-i18n="apiKey.hint">Ключ из дашборда Echoho. Хранится локально в браузере.</p>
+      <input id="apiKey" type="password" autocomplete="off" placeholder="ext_…" />
+      <div class="row" style="margin-top: 8px">
+        <button id="btnSaveKey" type="button" class="primary" style="flex: 1" data-i18n="apiKey.saveBtn">Сохранить</button>
+      </div>
+      <p class="ok" id="keyStatus" style="margin-top: 6px; min-height: 0"></p>
+    </div>
+
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>
